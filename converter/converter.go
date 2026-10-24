@@ -193,6 +193,15 @@ func WithIncludeNumberEnumValues(includeNumberEnumValues bool) Option {
 	}
 }
 
+// WithEnumValueDescriptions documents each enum value with its own comment, as an
+// x-enum-descriptions list beside the enum's values and as a list in the enum's description.
+func WithEnumValueDescriptions(withEnumValueDescriptions bool) Option {
+	return func(g *generator) error {
+		g.options.WithEnumValueDescriptions = withEnumValueDescriptions
+		return nil
+	}
+}
+
 // WithStreaming includes content types related to streaming.
 func WithStreaming(streaming bool) Option {
 	return func(g *generator) error {
